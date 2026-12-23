@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReyCode GitHub — Liquid Glass</title>
+<style>
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:#000;min-height:100vh;line-height:1.45}
+#bg{position:fixed;inset:0;background:#000 center/cover no-repeat;z-index:-2;transform:scale(1.05)}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:-1}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 16px 50px}
+h1{text-align:center;font-size:clamp(28px,5vw,52px);margin:10px 0 4px}
+.sub{text-align:center;opacity:.85;margin:0 0 20px}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:26px;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);padding:20px}
+.bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;border-radius:28px;margin-bottom:22px}
+.bar-addr{min-width:0;overflow-wrap:anywhere}
+.bar-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 16px;color:#fff;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;white-space:nowrap;line-height:1.2;font:inherit;font-size:15px}
+button.pill:hover{background:rgba(255,255,255,.2)}
+.grid{display:grid;grid-template-columns:320px 1fr 320px;gap:20px;align-items:start}
+@media(max-width:1050px){.grid{grid-template-columns:300px 1fr}.bgpanel{grid-column:1/-1}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #fff;display:block;margin:6px auto}
+.center{text-align:center}.muted{opacity:.8}.small{font-size:13px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+.repo{cursor:pointer}.repo h3{margin:0 0 6px}.badge{float:right;font-size:12px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+input,textarea{width:100%;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font:inherit;margin:6px 0 12px}
+input::placeholder{color:rgba(255,255,255,.65)}
+.cs{position:relative;margin:6px 0 12px}
+.cs-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);color:#fff;font:inherit;text-align:left;cursor:pointer;min-height:48px}
+.cs-btn:hover,.cs.open .cs-btn{background:rgba(255,255,255,.16)}
+.cs-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-chev{flex:none;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-size:13px;transition:transform .18s}
+.cs.open .cs-chev{transform:rotate(180deg)}
+.cs-menu{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:60;max-height:264px;overflow:auto;padding:6px;border-radius:18px;border:1px solid rgba(255,255,255,.32);background:rgba(18,18,24,.78);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 22px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3);display:none}
+.cs.open .cs-menu{display:block;animation:csIn .16s ease}
+.cs.up .cs-menu{top:auto;bottom:calc(100% + 8px)}
+@keyframes csIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.cs-opt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:0;border-radius:12px;background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer;min-height:46px}
+.cs-opt:hover,.cs-opt:active{background:rgba(255,255,255,.14)}
+.cs-opt .cs-check{flex:none;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.35);color:transparent;font-size:13px}
+.cs-opt.selected{background:rgba(250,204,21,.16)}
+.cs-opt.selected .cs-check{background:rgba(250,204,21,.9);border-color:rgba(250,204,21,.9);color:#111;font-weight:800}
+.cs-menu::-webkit-scrollbar{width:6px}.cs-menu::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:99px}
+.cs-inline{display:inline-block;width:150px;vertical-align:top;margin:0}
+.repo-tools{display:flex;gap:8px;align-items:flex-start}
+.repo-tools #searchRepo{flex:1;min-width:0;width:auto;margin:0}
+.checkline{display:flex;align-items:center;gap:10px;margin:6px 0 12px;cursor:pointer}
+.checkline input{position:absolute;opacity:0;width:0;height:0;margin:0}
+.checkbox{flex:none;width:26px;height:26px;border-radius:9px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;color:transparent;font-weight:800}
+.checkline input:checked+.checkbox{background:rgba(250,204,21,.9);border-color:rgba(250,204,21,.9);color:#111}
+input[type=range]{-webkit-appearance:none;appearance:none;height:8px;padding:0;border-radius:99px;background:rgba(255,255,255,.22)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid rgba(255,255,255,.6);cursor:pointer}
+.btn{width:100%;padding:13px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-weight:700;cursor:pointer;margin:6px 0}
+.btn:hover{background:rgba(255,255,255,.24)}.btn.danger{background:rgba(220,38,38,.45)}.btn.gold{background:rgba(250,204,21,.85);color:#111}
+.drop{border:2px dashed rgba(255,255,255,.55);border-radius:22px;padding:28px 14px;text-align:center;cursor:pointer}
+.swatches{display:flex;gap:10px}.swatch{width:52px;height:52px;border-radius:14px;border:2px solid rgba(255,255,255,.5);cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.open{display:flex}.modal .glass{width:min(640px,100%);max-height:90vh;overflow:auto}
+.list div{padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.15)}
+pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.35);padding:14px;border-radius:16px;max-height:320px;overflow:auto}
+
+.file-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.15);color:#fff;font:inherit;padding:12px 6px;cursor:pointer;border-radius:10px}
+.file-row:hover,.file-row:active{background:rgba(255,255,255,.12)}
+.file-row .fname{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.file-row .fedit{flex:none;font-size:13px;opacity:.85}
+.crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.crumb button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
+.markdown{background:rgba(13,17,23,.72);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:20px;overflow-wrap:anywhere;line-height:1.65}
+.markdown h1,.markdown h2{border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:.3em;margin:1em 0 .6em;line-height:1.25}
+.markdown h1{font-size:2em}.markdown h2{font-size:1.5em}.markdown h3{font-size:1.25em}.markdown h4{font-size:1em}
+.markdown a{color:#58a6ff;text-decoration:none}.markdown a:hover{text-decoration:underline}
+.markdown img{max-width:100%;height:auto;border-radius:8px;vertical-align:middle}
+.markdown code{background:rgba(110,118,129,.35);padding:.2em .4em;border-radius:6px;font-size:85%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#ffb8c5}
+.markdown pre{background:#0d1117;border:1px solid rgba(255,255,255,.16);padding:16px;border-radius:12px;max-height:none;overflow:auto}
+.markdown pre code{background:transparent;padding:0;color:#e6edf3;font-size:13px}
+.markdown blockquote{border-left:4px solid rgba(255,255,255,.35);margin:0;padding:0 1em;color:rgba(255,255,255,.75)}
+.markdown table{display:block;overflow:auto;border-collapse:collapse;margin:14px 0}
+.markdown th,.markdown td{border:1px solid rgba(255,255,255,.28);padding:7px 13px;text-align:left}
+.markdown th{background:rgba(255,255,255,.12)}
+.markdown tr:nth-child(even) td{background:rgba(255,255,255,.05)}
+.markdown hr{border:0;border-top:2px solid rgba(255,255,255,.25);margin:22px 0}
+.markdown ul,.markdown ol{padding-left:1.6em}
+.markdown .pl-k{color:#ff7b72}.markdown .pl-s,.markdown .pl-pds{color:#a5d6ff}.markdown .pl-c{color:#8b949e;font-style:italic}
+.markdown .pl-en,.markdown .pl-ent{color:#d2a8ff}.markdown .pl-c1,.markdown .pl-v{color:#79c0ff}.markdown .pl-smi{color:#e6edf3}
+textarea.code{min-height:52vh;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.6;tab-size:2;white-space:pre;overflow:auto;background:rgba(13,17,23,.85)}
+.editor-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.editor-bar .pill{flex:1 1 auto}
+.file-img{max-width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.25)}
+.hidden{display:none!important}.ok{color:#86efac}.warn{color:#fde68a}.err{color:#fca5a5}
+label{font-weight:600;font-size:14px}
+@media(max-width:700px){
+.wrap{padding:16px 12px 40px}
+h1{font-size:29px;line-height:1.15;margin:4px 0 14px;overflow-wrap:break-word}
+.glass{padding:18px 16px;border-radius:24px}
+.bar{flex-direction:column;align-items:stretch;gap:12px;padding:16px;border-radius:24px;margin-bottom:16px}
+.bar-addr{font-size:14px;text-align:center}
+.bar-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.bar-actions .pill{width:100%;min-width:0;padding:10px 8px;font-size:14px}
+#who{overflow:hidden;text-overflow:ellipsis}
+.bar-actions:has(#logoutBtn.hidden) #who{grid-column:1/-1}
+.grid{gap:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabs .pill{width:100%;min-width:0;padding:10px 8px;font-size:14px;white-space:normal}
+.tabs .pill:last-child{grid-column:1/-1}
+.row{flex-direction:column;align-items:stretch;gap:10px}
+.row>.pill{width:100%}
+.row>span:last-child{display:flex;flex-wrap:wrap;gap:8px}
+.row>span:last-child .pill{flex:1 1 auto}
+#profileCard .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#profileCard .row .pill{width:100%;padding:10px 6px;font-size:14px}
+.avatar{width:104px;height:104px}
+.repo h3{padding-right:74px;overflow-wrap:anywhere}
+.swatches{flex-wrap:wrap}
+.modal{padding:10px}
+.repo-tools{width:100%}
+.cs-inline{width:132px;flex:none}
+.cs-menu{max-height:240px}
+}
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="shade"></div>
+<div class="wrap">
+<h1>ReyCode GitHub — Liquid Glass</h1>
+<div class="glass bar"><span class="bar-addr">◉ <b id="addr">workflow.reycode.loc.cc</b></span><span class="bar-actions"><a class="pill" href="/panduan">Panduan</a><button class="pill" id="oauthBtn">OAuth / Token</button><button class="pill hidden" id="logoutBtn">Keluar</button><span class="pill" id="who">belum login</span></span></div>
+
+<section id="loginView" class="glass" style="max-width:560px;margin:0 auto">
+<h2 class="center">Login GitHub</h2>
+<button class="btn gold" id="oauthLogin">Login dengan akun GitHub</button>
+<p class="center muted" id="oauthNote">Izin: repo + workflow. Izin hapus repo diminta nanti pas klik Hapus.</p>
+<p class="center">atau</p>
+<label>Token GitHub (PAT classic: centang repo + workflow)</label>
+<input id="tokenInput" type="password" placeholder="ghp_••••••••">
+<button class="btn" id="tokenLogin">Login pakai Token</button>
+<p class="small muted">Token cuma disimpan di session terenkripsi browser ini, hilang pas logout. Tidak disimpan permanen di database.</p>
+<p id="loginMsg"></p>
+</section>
+
+<main id="appView" class="hidden">
+<div class="grid">
+<aside class="glass center" id="profileCard"></aside>
+<section>
+<div class="tabs"><button class="pill" data-tab="overview">Overview</button><button class="pill" data-tab="repos">Repositories</button><button class="pill" data-tab="workflow">Workflow</button><button class="pill" id="openCreate">+ Create Repo Baru</button><button class="pill" id="openUpload">⬆ Upload Zip ke Repo</button></div>
+<div id="mainArea"></div>
+</section>
+<aside class="glass bgpanel">
+<h2>Latar Belakang</h2>
+<p class="muted">Upload gambar bebas, langsung jadi background</p>
+<div class="drop" id="bgDrop">⬆<br><br><b>Tarik gambar ke sini<br>atau tap buat pilih</b></div>
+<input type="file" id="bgFile" accept="image/jpeg,image/png,image/webp" class="hidden">
+<p class="center small muted">JPG / PNG / WebP • maks 5 MB</p>
+<h3>Pilihan cepat</h3>
+<div class="swatches">
+<div class="swatch" data-bg="hitam" style="background:#050505" title="Hitam"></div>
+<div class="swatch" data-bg="sakura" style="background:linear-gradient(135deg,#ec4899,#7c3aed)" title="Sakura"></div>
+<div class="swatch" data-bg="galaxy" style="background:linear-gradient(135deg,#1e3a8a,#7c3aed)" title="Galaxy"></div>
+<div class="swatch" data-bg="toska" style="background:linear-gradient(135deg,#0f766e,#164e63)" title="Toska"></div>
+</div>
+<label>Blur latar</label><input type="range" id="blurRange" min="0" max="20" value="0">
+<label>Gelapin biar teks kebaca</label><input type="range" id="darkRange" min="0" max="90" value="55">
+<div class="row"><button class="pill" id="bgReset">Reset Hitam</button><button class="pill" id="bgApply">✓ Pakai Latar</button></div>
+<p class="small muted center">Otomatis dikecilkan jadi WebP ±150 KB, jadi nggak berat</p>
+<p id="bgMsg" class="small"></p>
+</aside>
+</div>
+</main>
+</div>
+<div class="modal" id="modal"><div class="glass" id="modalBody"></div></div>
+<script>
+const $=(s)=>document.querySelector(s)
+let me=null,repos=[],currentRepo=null,zipData=null,pendingBg=null
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function cs(id,options,selected,cls){const cur=options.find(o=>String(o[0])===String(selected))||options[0]||["",""];return `<div class="cs ${cls||""}"><button type="button" class="cs-btn" aria-haspopup="listbox" aria-expanded="false"><span class="cs-label">${esc(cur[1])}</span><span class="cs-chev">▾</span></button><div class="cs-menu" role="listbox">${options.map(o=>`<button type="button" class="cs-opt${String(o[0])===String(cur[0])?" selected":""}" data-value="${esc(o[0])}" role="option"><span>${esc(o[1])}</span><span class="cs-check">✓</span></button>`).join("")}</div><input type="hidden" id="${id}" value="${esc(cur[0])}"></div>`}
+function closeCs(except){document.querySelectorAll(".cs.open").forEach(el=>{if(el!==except){el.classList.remove("open","up");el.querySelector(".cs-btn").setAttribute("aria-expanded","false")}})}
+document.addEventListener("click",e=>{const btn=e.target.closest(".cs-btn");const opt=e.target.closest(".cs-opt");if(btn){const box=btn.closest(".cs");const willOpen=!box.classList.contains("open");closeCs(box);box.classList.toggle("open",willOpen);btn.setAttribute("aria-expanded",String(willOpen));if(willOpen){const r=btn.getBoundingClientRect();box.classList.toggle("up",window.innerHeight-r.bottom<280&&r.top>280)}return}if(opt){const box=opt.closest(".cs");const input=box.querySelector("input[type=hidden]");input.value=opt.dataset.value;box.querySelector(".cs-label").textContent=opt.querySelector("span").textContent;box.querySelectorAll(".cs-opt").forEach(o=>o.classList.toggle("selected",o===opt));closeCs();input.dispatchEvent(new Event("change",{bubbles:true}));return}if(!e.target.closest(".cs"))closeCs()})
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCs()})
+async function api(path,options){const r=await fetch(path,{headers:{"Content-Type":"application/json"},...(options||{})});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.message||("HTTP "+r.status)),d);return d}
+function openModal(html){$("#modalBody").innerHTML=html+'<button class="btn" onclick="closeModal()">Tutup</button>';$("#modal").classList.add("open")}
+function closeModal(){$("#modal").classList.remove("open")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()})
+function applyBg(){const bg=localStorage.getItem("rc_bg")||"";const blur=localStorage.getItem("rc_blur")||"0";const dark=localStorage.getItem("rc_dark")||"55";$("#bg").style.backgroundImage=bg?`url(${bg})`:"";$("#bg").style.filter=`blur(${blur}px)`;$("#shade").style.background=`rgba(0,0,0,${dark/100})`;$("#blurRange").value=blur;$("#darkRange").value=dark}
+applyBg()
+$("#blurRange").oninput=e=>{localStorage.setItem("rc_blur",e.target.value);applyBg()}
+$("#darkRange").oninput=e=>{localStorage.setItem("rc_dark",e.target.value);applyBg()}
+document.querySelectorAll(".swatch").forEach(el=>el.onclick=()=>{const v=el.dataset.bg;if(v==="hitam")localStorage.removeItem("rc_bg");else{const c=document.createElement("canvas");c.width=800;c.height=500;const x=c.getContext("2d");const g=x.createLinearGradient(0,0,800,500);const cols={sakura:["#831843","#4c1d95"],galaxy:["#172554","#581c87"],toska:["#042f2e","#155e75"]}[v];g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);x.fillStyle=g;x.fillRect(0,0,800,500);for(let i=0;i<90;i++){x.fillStyle="rgba(255,255,255,.5)";x.beginPath();x.arc(Math.random()*800,Math.random()*500,Math.random()*2.4,0,7);x.fill()}localStorage.setItem("rc_bg",c.toDataURL("image/webp",.8))}applyBg()})
+$("#bgReset").onclick=()=>{localStorage.removeItem("rc_bg");applyBg()}
+$("#bgDrop").onclick=()=>$("#bgFile").click()
+$("#bgDrop").ondragover=e=>e.preventDefault()
+$("#bgDrop").ondrop=e=>{e.preventDefault();handleBg(e.dataTransfer.files[0])}
+$("#bgFile").onchange=e=>handleBg(e.target.files[0])
+function handleBg(file){if(!file)return;if(file.size>5*1024*1024){$("#bgMsg").textContent="Gambar lebih dari 5 MB";return}const img=new Image();img.onload=()=>{const scale=Math.min(1,1600/img.width);const c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);pendingBg=c.toDataURL("image/webp",.72);$("#bg").style.backgroundImage=`url(${pendingBg})`;$("#bgMsg").textContent="Siap, ukuran ±"+Math.round(pendingBg.length*3/4/1024)+" KB. Tap Pakai Latar.";URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)}
+$("#bgApply").onclick=()=>{if(pendingBg){localStorage.setItem("rc_bg",pendingBg);pendingBg=null;$("#bgMsg").textContent="Latar dipakai ✓"}applyBg()}
+$("#oauthLogin").onclick=()=>location.href="/auth/github"
+$("#oauthBtn").onclick=()=>{if(!me)location.href="/auth/github"}
+$("#tokenLogin").onclick=async()=>{try{$("#loginMsg").textContent="Mengecek token...";await api("/api/auth/token",{method:"POST",body:JSON.stringify({token:$("#tokenInput").value})});$("#tokenInput").value="";loadApp()}catch(e){$("#loginMsg").innerHTML='<span class="err">'+esc(e.message)+"</span>"}}
+$("#logoutBtn").onclick=async()=>{await api("/api/logout",{method:"POST",body:"{}"});location.reload()}
+async function loadApp(){
+ try{
+  const cfg=await api("/api/config");if(!cfg.oauth)$("#oauthNote").innerHTML='<span class="warn">OAuth belum dipasang pemilik situs, login pakai token dulu yaa.</span>'
+  const d=await api("/api/me");me=d.user
+  $("#loginView").classList.add("hidden");$("#appView").classList.remove("hidden");$("#logoutBtn").classList.remove("hidden")
+  $("#who").textContent="✓ "+me.login;$("#addr").textContent="workflow.reycode.loc.cc/"+me.login
+  const total=me.publicRepos+(me.totalPrivateRepos||0)
+  $("#profileCard").innerHTML=`<img class="avatar" src="${esc(me.avatar)}"><h2>${esc(me.name)}</h2><p class="muted">${esc(me.login)}</p><p>${esc(me.bio)}</p><button class="btn" onclick="window.open('${esc(me.htmlUrl)}','_blank')">Edit Profile di GitHub</button><div class="row"><span class="pill">${me.followers} follower</span><span class="pill">${me.following} following</span></div><p class="muted">${esc(me.location)}<br>${esc(me.blog)}<br>${total} repository</p><button class="btn" onclick="uploadModal()">⬆ Upload Zip ke Repo</button><button class="btn" onclick="createModal()">+ Create Repo Baru</button>`
+  const r=await api("/api/repos");repos=r.repos;showOverview()
+ }catch(e){$("#loginView").classList.remove("hidden")}
+}
+function repoCard(r){return `<article class="glass repo" onclick="openRepo('${esc(r.owner)}','${esc(r.name)}')"><span class="pill badge">${r.private?"Private":"Public"}</span><h3>${esc(r.name)}</h3><p class="muted">${esc(r.description||"Tanpa deskripsi")}</p><p class="small">● ${esc(r.language)} &nbsp; ★ ${r.stars} &nbsp; Fork ${r.forks}</p></article>`}
+function showOverview(){const pinned=[...repos].sort((a,b)=>b.stars-a.stars).slice(0,4);$("#mainArea").innerHTML=`<h2>Pinned Repo</h2><div class="cards">${pinned.map(repoCard).join("")||'<p class="muted">Belum ada repo</p>'}</div>`+repoListHtml(repos.slice(0,10),"Repository Terbaru");bindRepoFilter()}
+function repoListHtml(list,title){return `<div class="row" style="margin-top:24px"><h2>${title}</h2><span class="repo-tools"><input id="searchRepo" placeholder="Cari repo...">${cs("filterRepo",[["all","Semua"],["public","Public"],["private","Private"]],"all","cs-inline")}</span></div><div id="repoRows">${list.map(repoRow).join("")}</div>`}
+function repoRow(r){return `<div class="glass row" style="margin-bottom:12px;padding:16px 20px"><span><b style="cursor:pointer" onclick="openRepo('${esc(r.owner)}','${esc(r.name)}')">${esc(r.name)}</b><br><span class="small muted">${r.private?"Private":"Public"} • ${esc(r.language)} • update ${new Date(r.updatedAt).toLocaleDateString("id-ID")}</span></span><span><button class="pill" onclick="openRepo('${esc(r.owner)}','${esc(r.name)}')">Buka Repo →</button> <button class="pill" onclick="editModal('${esc(r.owner)}','${esc(r.name)}')">Edit</button> <button class="pill" onclick="deleteModal('${esc(r.owner)}','${esc(r.name)}')">Hapus</button></span></div>`}
+function bindRepoFilter(){const s=$("#searchRepo"),f=$("#filterRepo");if(!s)return;const run=()=>{const q=s.value.toLowerCase();const list=repos.filter(r=>(f.value==="all"||(f.value==="private")===r.private)&&r.name.toLowerCase().includes(q));$("#repoRows").innerHTML=list.map(repoRow).join("")||'<p class="muted">Tidak ketemu</p>'};s.oninput=run;f.onchange=run}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="overview")showOverview();if(b.dataset.tab==="repos"){$("#mainArea").innerHTML=repoListHtml(repos,"Repository Saya");bindRepoFilter()}if(b.dataset.tab==="workflow"){$("#mainArea").innerHTML='<h2>Workflow</h2><p class="muted">Pilih repo buat lihat status Actions dan Run Workflow.</p>'+repos.slice(0,10).map(repoRow).join("")}})
+let currentBranch="main",currentPath="",currentFile=null
+function sanitizeHtml(html){const doc=new DOMParser().parseFromString(String(html||""),"text/html");doc.querySelectorAll("script,iframe,object,embed,form,link,meta,style").forEach(el=>el.remove());doc.querySelectorAll("*").forEach(el=>{[...el.attributes].forEach(a=>{const n=a.name.toLowerCase();const v=String(a.value||"").trim().toLowerCase();if(n.startsWith("on")||((n==="href"||n==="src")&&(v.startsWith("javascript:")||v.startsWith("data:text/html"))))el.removeAttribute(a.name)});if(el.tagName==="A"){el.setAttribute("target","_blank");el.setAttribute("rel","noopener noreferrer")}});return doc.body.innerHTML}
+function mdInline(s){let out=esc(s);out=out.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(m,a,u)=>`<img alt="${a}" src="${u}">`);out=out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,a,u)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${a}</a>`);out=out.replace(/`([^`]+)`/g,"<code>$1</code>");out=out.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");out=out.replace(/__([^_]+)__/g,"<strong>$1</strong>");out=out.replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>");out=out.replace(/~~([^~]+)~~/g,"<del>$1</del>");return out}
+function mdToHtml(md){const lines=String(md||"").replace(/\r\n/g,"\n").split("\n");let html="",i=0;while(i<lines.length){const line=lines[i];if(/^```/.test(line)){const buf=[];i++;while(i<lines.length&&!/^```/.test(lines[i]))buf.push(lines[i++]);i++;html+=`<pre><code>${esc(buf.join("\n"))}</code></pre>`;continue}const h=line.match(/^(#{1,6})\s+(.*)$/);if(h){html+=`<h${h[1].length}>${mdInline(h[2])}</h${h[1].length}>`;i++;continue}if(/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)){html+="<hr>";i++;continue}if(/^\s*\|.*\|\s*$/.test(line)&&i+1<lines.length&&/^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i+1])){const cells=r=>r.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim());const head=cells(line);i+=2;const rows=[];while(i<lines.length&&/^\s*\|.*\|\s*$/.test(lines[i]))rows.push(cells(lines[i++]));html+=`<table><thead><tr>${head.map(c=>`<th>${mdInline(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${mdInline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;continue}if(/^\s*>\s?/.test(line)){const buf=[];while(i<lines.length&&/^\s*>\s?/.test(lines[i]))buf.push(lines[i++].replace(/^\s*>\s?/,""));html+=`<blockquote>${mdToHtml(buf.join("\n"))}</blockquote>`;continue}if(/^\s*[-*+]\s+/.test(line)){const buf=[];while(i<lines.length&&/^\s*[-*+]\s+/.test(lines[i]))buf.push(lines[i++].replace(/^\s*[-*+]\s+/,""));html+=`<ul>${buf.map(x=>`<li>${mdInline(x.replace(/^\[( |x|X)\]\s+/,(m,c)=>c.toLowerCase()==="x"?"☑ ":"☐ "))}</li>`).join("")}</ul>`;continue}if(/^\s*\d+[.)]\s+/.test(line)){const buf=[];while(i<lines.length&&/^\s*\d+[.)]\s+/.test(lines[i]))buf.push(lines[i++].replace(/^\s*\d+[.)]\s+/,""));html+=`<ol>${buf.map(x=>`<li>${mdInline(x)}</li>`).join("")}</ol>`;continue}if(!line.trim()){i++;continue}const buf=[line];i++;while(i<lines.length&&lines[i].trim()&&!/^(#{1,6}\s|```|\s*>\s?|\s*[-*+]\s+|\s*\d+[.)]\s+)/.test(lines[i]))buf.push(lines[i++]);html+=`<p>${buf.map(mdInline).join("<br>")}</p>`}return html}
+function renderMd(html,text){return sanitizeHtml(html||mdToHtml(text||""))}
+function crumbHtml(owner,name,path){const parts=path?path.split("/"):[ ];let acc="";return `<div class="crumb"><button onclick="openRepo('${esc(owner)}','${esc(name)}','')">⌂ ${esc(name)}</button>${parts.map(part=>{acc=acc?acc+"/"+part:part;const target=acc;return `<span class="muted">/</span><button onclick="openRepo('${esc(owner)}','${esc(name)}','${esc(target)}')">${esc(part)}</button>`}).join("")}</div>`}
+async function openRepo(owner,name,path){path=path||"";$("#mainArea").innerHTML='<div class="glass">Memuat repo...</div>';try{const d=await api(`/api/repos/${owner}/${name}?path=${encodeURIComponent(path)}`);currentRepo=d.repo;currentBranch=d.branch;currentPath=d.path||"";$("#addr").textContent="workflow.reycode.loc.cc/"+owner+"/"+name+(currentPath?"/"+currentPath:"");const runs=d.runs.map(x=>`<div>${esc(x.name)} — <b>${esc(x.conclusion||x.status)}</b> <span class="muted">${esc(x.branch)}</span></div>`).join("")||'<div class="muted">Belum ada run</div>';const wfs=d.workflows.map(w=>`<div class="row"><span>${esc(w.name)}<br><span class="small muted">${esc(w.path)}</span></span><button class="pill" onclick="dispatchWf(${w.id},'${esc(d.branch)}')">▶ Run Workflow</button></div>`).join("")||'<p class="muted">Tidak ada workflow</p>';const fileRows=d.files.map(f=>f.type==="dir"?`<button class="file-row" onclick="openRepo('${esc(owner)}','${esc(name)}','${esc(f.path)}')"><span>📁</span><span class="fname">${esc(f.name)}</span><span class="fedit muted">buka ›</span></button>`:`<button class="file-row" onclick="openFile('${esc(f.path)}')"><span>📄</span><span class="fname">${esc(f.name)}</span><span class="muted small">${f.size||""}</span><span class="fedit">✏️ edit</span></button>`).join("")||'<div class="muted">Folder kosong</div>';const readmeBlock=d.readme?`<div class="row"><h3 style="margin:0">📖 ${esc(d.readmePath||"README.md")}</h3>${d.readmePath?`<button class="pill" onclick="openFile('${esc(d.readmePath)}')">✏️ Edit README</button>`:""}</div><div class="markdown">${renderMd(d.readmeHtml,d.readme)}</div>`:'<p class="muted">Tidak ada README</p>';$("#mainArea").innerHTML=`<div class="glass"><span class="pill badge">${d.repo.private?"Private":"Public"}</span><h2>${esc(owner)} / ${esc(name)}</h2><p class="muted">${esc(d.repo.description)}</p><div class="tabs"><span class="pill">Code</span><span class="pill">Actions</span><button class="pill" onclick="uploadModal('${esc(name)}')">Upload Zip</button><button class="pill" onclick="createModal()">Create Repo</button><button class="pill" onclick="editModal('${esc(owner)}','${esc(name)}')">Settings / Edit</button></div><p>Branch <b>${esc(d.branch)}</b> <span class="muted small">• tap folder buat masuk, tap file buat edit + commit</span></p>${crumbHtml(owner,name,currentPath)}<div>${fileRows}</div><h3>README</h3>${readmeBlock}<h3>Actions / Workflow</h3>${wfs}<h3>Run Terakhir</h3><div class="list">${runs}</div></div>`;window.scrollTo({top:0,behavior:"smooth"})}catch(e){$("#mainArea").innerHTML='<div class="glass err">'+esc(e.message)+"</div>"}}
+async function openFile(path){if(!currentRepo)return;$("#mainArea").innerHTML='<div class="glass">Memuat file...</div>';try{const d=await api(`/api/repos/${currentRepo.owner}/${currentRepo.name}/contents?path=${encodeURIComponent(path)}&branch=${encodeURIComponent(currentBranch)}`);if(d.type==="dir"){openRepo(currentRepo.owner,currentRepo.name,path);return}currentFile=d;const parent=path.includes("/")?path.slice(0,path.lastIndexOf("/")):"";let body="";if(d.isImage&&d.dataUri)body=`<img class="file-img" src="${d.dataUri}" alt="${esc(d.name)}"><p class="muted small">Gambar tidak bisa diedit teks di sini.</p>`;else if(d.binary)body=`<p class="warn">File ini binary / terlalu besar buat diedit di sini (${d.size} byte).</p>`;else body=`${d.isMarkdown?`<div class="editor-bar"><button class="pill" id="tabPreview">👁 Preview berwarna</button><button class="pill" id="tabEdit">✏️ Edit</button></div><div id="mdPreview" class="markdown">${renderMd(d.html,d.content)}</div>`:""}<div id="editorWrap" class="${d.isMarkdown?"hidden":""}"><label>Isi file</label><textarea id="fileContent" class="code" spellcheck="false">${esc(d.content)}</textarea><label>Pesan commit</label><input id="commitMsg" value="Update ${esc(d.path)}"><button class="btn gold" id="commitBtn" onclick="saveFile()">✓ Commit perubahan</button><p id="fileMsg"></p></div>`;$("#mainArea").innerHTML=`<div class="glass"><div class="editor-bar"><button class="pill" onclick="openRepo('${esc(currentRepo.owner)}','${esc(currentRepo.name)}','${esc(parent)}')">‹ Kembali ke folder</button><a class="pill" href="${esc(d.htmlUrl||"#")}" target="_blank" rel="noopener noreferrer">Buka di GitHub ↗</a></div><h2 style="overflow-wrap:anywhere">📄 ${esc(d.path)}</h2><p class="muted small">Branch ${esc(d.branch)} • ${d.size} byte • sha ${esc(String(d.sha||"").slice(0,7))}</p>${body}</div>`;window.scrollTo({top:0,behavior:"smooth"});const tp=$("#tabPreview"),te=$("#tabEdit");if(tp&&te){tp.onclick=()=>{$("#mdPreview").classList.remove("hidden");$("#editorWrap").classList.add("hidden")};te.onclick=()=>{$("#mdPreview").classList.add("hidden");$("#editorWrap").classList.remove("hidden");$("#fileContent").focus()}}}catch(e){$("#mainArea").innerHTML='<div class="glass err">'+esc(e.message)+"</div>"}}
+async function saveFile(){if(!currentRepo||!currentFile)return;const btn=$("#commitBtn"),msg=$("#fileMsg");btn.disabled=true;msg.textContent="Commit ke GitHub...";try{const d=await api(`/api/repos/${currentRepo.owner}/${currentRepo.name}/contents`,{method:"PUT",body:JSON.stringify({path:currentFile.path,branch:currentBranch,sha:currentFile.sha,content:$("#fileContent").value,message:$("#commitMsg").value.trim()||("Update "+currentFile.path)})});currentFile.sha=d.sha||currentFile.sha;msg.innerHTML='<span class="ok">Berhasil commit ✓ '+(d.commit?esc(String(d.commit).slice(0,7)):"")+"</span>";setTimeout(()=>openFile(currentFile.path),900)}catch(e){msg.innerHTML='<span class="err">'+esc(e.message)+"</span>";btn.disabled=false}}
+async function dispatchWf(id,branch){try{await api(`/api/repos/${currentRepo.owner}/${currentRepo.name}/dispatch`,{method:"POST",body:JSON.stringify({workflowId:id,branch})});alert("Workflow dijalankan ✓")}catch(e){alert(e.message)}}
+function createModal(){openModal(`<h2>Create Repo Baru</h2><label>Nama repo</label><input id="crName"><label>Deskripsi</label><input id="crDesc"><label>Visibilitas</label>${cs("crVis",[["public","Public"],["private","Private"]],"public")}<label class="checkline"><input type="checkbox" id="crReadme" checked><span class="checkbox">✓</span> README</label><label>.gitignore</label>${cs("crIgnore",[["","Tidak ada"],["Node","Node"],["Python","Python"]],"")}<label>License</label>${cs("crLicense",[["","Tidak ada"],["mit","MIT"]],"")}<button class="btn gold" onclick="doCreate()">+ Create Repo</button><p id="crMsg"></p>`)}
+async function doCreate(){try{const d=await api("/api/repos",{method:"POST",body:JSON.stringify({name:$("#crName").value.trim(),description:$("#crDesc").value,private:$("#crVis").value==="private",readme:$("#crReadme").checked,gitignore:$("#crIgnore").value||undefined,license:$("#crLicense").value||undefined})});repos.unshift(d.repo);closeModal();openRepo(d.repo.owner,d.repo.name)}catch(e){$("#crMsg").innerHTML='<span class="err">'+esc(e.message)+"</span>"}}
+function editModal(owner,name){const r=repos.find(x=>x.owner===owner&&x.name===name)||currentRepo||{};openModal(`<h2>Edit Repo</h2><label>Nama repo</label><input id="edName" value="${esc(name)}"><label>Deskripsi</label><input id="edDesc" value="${esc(r.description||"")}"><label>Visibilitas</label>${cs("edVis",[["public","Public"],["private","Private"]],r.private?"private":"public")}<button class="btn gold" onclick="doEdit('${esc(owner)}','${esc(name)}')">Simpan Edit</button><p id="edMsg"></p>`)}
+async function doEdit(owner,name){try{const d=await api(`/api/repos/${owner}/${name}`,{method:"PATCH",body:JSON.stringify({name:$("#edName").value.trim(),description:$("#edDesc").value,private:$("#edVis").value==="private"})});const i=repos.findIndex(x=>x.owner===owner&&x.name===name);if(i>=0)repos[i]=d.repo;closeModal();openRepo(d.repo.owner,d.repo.name)}catch(e){$("#edMsg").innerHTML='<span class="err">'+esc(e.message)+"</span>"}}
+function deleteModal(owner,name){openModal(`<h2>Hapus Repo?</h2><p>Repo <b>${esc(owner)}/${esc(name)}</b> bakal dihapus permanen. Ketik nama repo persis dulu:</p><input id="delConfirm" placeholder="${esc(name)}"><button class="btn danger" onclick="doDelete('${esc(owner)}','${esc(name)}')">Hapus Permanen</button><p id="delMsg"></p><p class="small muted">Butuh izin delete_repo. Kalau belum ada, login OAuth ulang dengan izin hapus atau token PAT centang delete_repo.</p><button class="btn" onclick="location.href='/auth/github?delete=1'">Login ulang izin delete_repo</button>`)}
+async function doDelete(owner,name){try{await api(`/api/repos/${owner}/${name}`,{method:"DELETE",body:JSON.stringify({confirm:$("#delConfirm").value})});repos=repos.filter(x=>!(x.owner===owner&&x.name===name));closeModal();showOverview()}catch(e){$("#delMsg").innerHTML='<span class="err">'+esc(e.message)+"</span>"}}
+function uploadModal(preselect){zipData=null;openModal(`<h2>Upload Zip ke Repo</h2><div class="drop" id="zipDrop">⬆<br><b>Tarik file .zip ke sini atau tap buat pilih</b></div><input type="file" id="zipFile" accept=".zip" class="hidden"><p id="zipInfo" class="small muted">Maks 25 MB, 500 file. .env, node_modules, ../ dilewati.</p><label>Repo tujuan</label>${cs("zipRepo",repos.length?repos.map(r=>[r.owner+"/"+r.name,r.fullName]):[["","Belum ada repo"]],(repos.find(r=>r.name===preselect)||repos[0]||{}).owner?((repos.find(r=>r.name===preselect)||repos[0]).owner+"/"+(repos.find(r=>r.name===preselect)||repos[0]).name):"")}<label>Branch</label><input id="zipBranch" value="main"><label>Pesan commit</label><input id="zipMsg" value="Upload zip via ReyCode GitHub Workflow"><button class="btn" onclick="zipPreview()">Lihat Daftar File Dulu</button><div id="zipPreview"></div><button class="btn gold hidden" id="zipPushBtn" onclick="zipPush()">Ekstrak & Push ke Repo</button><p id="zipResult"></p>`);$("#zipDrop").onclick=()=>$("#zipFile").click();$("#zipDrop").ondragover=e=>e.preventDefault();$("#zipDrop").ondrop=e=>{e.preventDefault();readZip(e.dataTransfer.files[0])};$("#zipFile").onchange=e=>readZip(e.target.files[0])}
+function readZip(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{zipData=String(reader.result).split(",")[1];$("#zipInfo").textContent=file.name+" • "+Math.round(file.size/1024)+" KB siap dicek"};reader.readAsDataURL(file)}
+async function zipPreview(){if(!zipData){$("#zipResult").textContent="Pilih zip dulu";return}const [owner,name]=$("#zipRepo").value.split("/");try{$("#zipPreview").textContent="Mengekstrak...";const d=await api(`/api/repos/${owner}/${name}/zip/preview`,{method:"POST",body:JSON.stringify({zipBase64:zipData,branch:$("#zipBranch").value})});$("#zipPreview").innerHTML="<h3>"+d.files.length+" file</h3><div class='list'>"+d.files.map(f=>`<div>${esc(f.path)} <span class="muted small">${f.size} B</span> ${f.overwrite?'<span class="warn">menimpa file lama</span>':'<span class="ok">baru</span>'}</div>`).join("")+"</div>"+(d.skipped.length?'<p class="warn">Dilewati: '+esc(d.skipped.join(", "))+"</p>":"");$("#zipPushBtn").classList.remove("hidden")}catch(e){$("#zipPreview").innerHTML='<span class="err">'+esc(e.message)+"</span>"}}
+async function zipPush(){const [owner,name]=$("#zipRepo").value.split("/");try{$("#zipResult").textContent="Push ke repo...";const d=await api(`/api/repos/${owner}/${name}/zip/push`,{method:"POST",body:JSON.stringify({zipBase64:zipData,branch:$("#zipBranch").value,message:$("#zipMsg").value})});$("#zipResult").innerHTML='<span class="ok">Berhasil push '+d.files+" file ✓</span>";setTimeout(()=>{closeModal();openRepo(owner,name)},900)}catch(e){$("#zipResult").innerHTML='<span class="err">'+esc(e.message)+"</span>"}}
+$("#openCreate").onclick=createModal;$("#openUpload").onclick=()=>uploadModal()
+loadApp()
+</script>
+</body>
+</html>

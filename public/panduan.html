@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan — ReyCode GitHub</title>
+<style>
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:#000;min-height:100vh;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 50px}
+h1{text-align:center;font-size:clamp(28px,5vw,48px);margin:10px 0 20px}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:26px;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);padding:22px;margin-bottom:18px}
+.bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;border-radius:28px;margin-bottom:22px}
+.bar-addr{min-width:0;overflow-wrap:anywhere}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:42px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 16px;color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;line-height:1.2}
+h2{margin:0 0 12px}ol,ul{line-height:1.75;padding-left:22px}.muted{opacity:.82}
+code,pre{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.22);border-radius:12px}
+code{padding:2px 7px;word-break:break-all}pre{padding:14px;overflow:auto;line-height:1.6}
+.warn{color:#fde68a}
+@media(max-width:700px){
+.wrap{padding:16px 12px 40px}
+h1{font-size:29px;line-height:1.15;margin:4px 0 14px}
+.glass{padding:18px 16px;border-radius:24px}
+.bar{flex-direction:column;align-items:stretch;gap:12px;padding:16px;border-radius:24px;margin-bottom:16px}
+.bar-addr{font-size:14px;text-align:center}
+.bar .pill{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Panduan ReyCode GitHub</h1>
+<div class="glass bar"><span class="bar-addr">◉ <b>workflow.reycode.loc.cc</b></span><a class="pill" href="/">← Kembali</a></div>
+
+<section class="glass">
+<h2>Login dengan Akun GitHub</h2>
+<ol>
+<li>Tap <b>Login dengan akun GitHub</b>.</li>
+<li>Login di GitHub kalau diminta, lalu setujui izin <code>repo</code> dan <code>workflow</code>.</li>
+<li>Setelah disetujui, kamu otomatis kembali ke website ini dan profile serta repo kamu tampil.</li>
+</ol>
+<p class="muted">Izin <code>delete_repo</code> tidak diminta di awal. Izin itu baru diminta saat kamu menekan Hapus repo.</p>
+</section>
+
+<section class="glass">
+<h2>Login Pakai Token</h2>
+<ol>
+<li>Buka GitHub → foto profil → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Tokens (classic)</b>.</li>
+<li>Buat token baru, centang <code>repo</code> dan <code>workflow</code>. Centang juga <code>delete_repo</code> kalau ingin bisa menghapus repo dari sini.</li>
+<li>Salin tokennya, tempel di kolom <b>Token GitHub</b> di halaman utama, lalu tap <b>Login pakai Token</b>.</li>
+</ol>
+<p class="warn">Jangan kirim token ke siapa pun. Token hanya disimpan di session terenkripsi browser ini dan hilang saat logout.</p>
+</section>
+
+<section class="glass">
+<h2>Repo</h2>
+<ul>
+<li><b>Buka Repo</b> untuk melihat file, README berwarna seperti di GitHub, Actions, dan workflow.</li>
+<li>Tap <b>folder</b> untuk masuk ke dalamnya, tap <b>file</b> untuk membuka editor. Ubah isinya, isi pesan commit, lalu tap <b>Commit perubahan</b>. File Markdown punya tab Preview berwarna dan Edit.</li>
+<li><b>+ Create Repo Baru</b> untuk membuat repo Public atau Private.</li>
+<li><b>Edit</b> untuk mengganti nama, deskripsi, dan visibilitas repo.</li>
+<li><b>Hapus</b> wajib mengetik nama repo persis dulu. Repo yang sudah dihapus tidak bisa dikembalikan.</li>
+<li><b>Run Workflow</b> hanya bisa jalan kalau workflow di repo punya <code>workflow_dispatch</code>.</li>
+</ul>
+</section>
+
+<section class="glass">
+<h2>Upload Zip ke Repo</h2>
+<ol>
+<li>Tap <b>Upload Zip ke Repo</b>, pilih file <code>.zip</code> maksimal 25 MB dan 500 file.</li>
+<li>Pilih repo tujuan, branch, dan pesan commit.</li>
+<li>Tap <b>Lihat Daftar File Dulu</b> dan cek file yang ditandai menimpa file lama.</li>
+<li>Kalau sudah benar, tap <b>Ekstrak &amp; Push ke Repo</b>.</li>
+</ol>
+<p class="muted">File <code>.env</code>, folder <code>node_modules</code>, folder <code>.git</code>, dan path <code>../</code> otomatis dilewati.</p>
+</section>
+
+<section class="glass">
+<h2>Latar Belakang</h2>
+<ul>
+<li>Upload gambar JPG, PNG, atau WebP maksimal 5 MB.</li>
+<li>Gambar otomatis dikecilkan jadi WebP sekitar 150 KB supaya ringan.</li>
+<li>Atur blur dan gelapnya, lalu tap <b>Pakai Latar</b>.</li>
+</ul>
+</section>
+
+<section class="glass">
+<h2>Untuk Pemilik Situs: File .env</h2>
+<ol>
+<li>Buka panel Pterodactyl → server <b>GitHub Workflow ReyCode</b> → <b>Files</b>.</li>
+<li>Buka file <code>.env</code>, isi Client ID dan Client Secret dari GitHub OAuth App:</li>
+</ol>
+<pre>GITHUB_CLIENT_ID=isi_client_id
+GITHUB_CLIENT_SECRET=isi_client_secret
+BASE_URL=https://workflow.reycode.loc.cc</pre>
+<ol start="3">
+<li>Simpan file, lalu <b>Restart</b> server.</li>
+<li>Buka <code>https://workflow.reycode.loc.cc/api/health</code> dan pastikan <code>"oauth":true</code>.</li>
+</ol>
+<p class="warn">Jangan kirim Client Secret di chat dan jangan taruh di dalam zip atau repo.</p>
+</section>
+
+<section class="glass">
+<h2>Kalau Login GitHub 404</h2>
+<ul>
+<li>Pastikan Redirect URI di GitHub OAuth App persis <code>https://workflow.reycode.loc.cc/auth/callback</code>.</li>
+<li>Pastikan Homepage URL persis <code>https://workflow.reycode.loc.cc</code>.</li>
+<li>Pastikan Client ID dan Client Secret di file <code>.env</code> berasal dari OAuth App yang sama.</li>
+<li>Setelah mengubah <code>.env</code>, restart server, lalu refresh halaman utama.</li>
+</ul>
+</section>
+</div>
+</body>
+</html>
